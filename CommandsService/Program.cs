@@ -13,7 +13,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
+Console.WriteLine($"Received request at {DateTime.UtcNow}");
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
