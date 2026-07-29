@@ -9,7 +9,7 @@ namespace CommandsService.Controllers
         public PlatformsController()
         {
         }
-
+        [HttpPost]
         public async Task<IActionResult> GetCommandsForPlatform(int platformId)
         {
             // Implementation for retrieving commands for a specific platform

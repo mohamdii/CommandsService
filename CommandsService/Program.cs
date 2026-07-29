@@ -13,7 +13,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-Console.WriteLine($"Received request at {DateTime.UtcNow}");
+app.Use(async (context, next) =>
+{
+    Console.WriteLine($"{DateTime.UtcNow}: {context.Request.Method} {context.Request.Method}");
+    await next();
+});
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
